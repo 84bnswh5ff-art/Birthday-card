@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fff6f8;
+  font-family:'Comic Sans MS', cursive, sans-serif;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  width:350px;
+}
+
+h1{color:#ff4d6d;}
+p{color:#555;}
+
+button{
+  margin:10px;
+  padding:10px 20px;
+  border-radius:20px;
+  border:2px solid #ff4d6d;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff4d6d;
+  color:white;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.box{
+  border:2px solid #ff4d6d;
+  border-radius:15px;
+  padding:20px;
+  font-size:32px;
+  cursor:pointer;
+}
+
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  max-width:90%;
+  max-height:90%;
+  overflow:auto;
+  text-align:center;
+}
+
+.popup-content img{
+  width:100%;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+.side-text{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#ff4d6d;
+}
+
+.close-btn{
+  margin-top:10px;
+  padding:8px 15px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Hello My Love 🎂</h1>
+  <p>It's your birthday today 🥰<br>Do you want to see your surprise?</p>
+  <button onclick="showMessage()">YES PLEASE 💖</button>
+  <button onclick="showMessage()">NO THANKS 😅</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="https://drive.google.com/uc?export=download&id=12IcnAI8jVcsrfzdiXpeBu414Q0ytQpP3"></audio>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content" id="popup-content"></div>
+  <button class="close-btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+function showMessage(){
+  document.getElementById("card").innerHTML = `
+    <h1>THESE ARE FOR YOU 💝</h1>
+    <p>I love you 💕</p>
+    <div class="grid">
+      <div class="box" onclick="openGifts()">🎁</div>
+      <div class="box" onclick="openFlowers()">💐</div>
+      <div class="box" onclick="openLock()">🔒</div>
+      <div class="box" onclick="openLetter()">💌</div>
+    </div>
+  `;
+}
+
+function openPopup(html){
+  document.getElementById("popup-content").innerHTML = html;
+  document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+  let m=document.getElementById("music");
+  m.pause(); m.currentTime=0;
+}
+
+/* 🎁 GIFT – MANY IMAGES */
+function openGifts(){
+  openPopup(`
+    <img src="https://drive.google.com/uc?export=view&id=12IcnAI8jVcsrfzdiXpeBu414Q0ytQpP3">
+    <img src="https://drive.google.com/uc?export=view&id=11x3dzQeIhhCgE_5zIlbSwuUUUDqdb0Do">
+    <img src="https://drive.google.com/uc?export=view&id=1PLbSNJmi0LVolHEWW10dKjCbAfL_lErq">
+    <img src="https://drive.google.com/uc?export=view&id=1wywOX8zYdWowkwFZxXV2soPcsTPcKi10">
+    <img src="https://drive.google.com/uc?export=view&id=1ov-ihmEkJC2GWhlF-QvYEpcVwYySl3Aq">
+    <img src="https://drive.google.com/uc?export=view&id=17DgHH-eZvkiUlKMGetBqjrFfSaCLdEZv">
+  `);
+}
+
+/* 💐 FLOWERS + QUOTES */
+function openFlowers(){
+  openPopup(`
+    <div class="side-text">
+      <span>Who needs a best friend when you have a cousin ✨</span>
+      <span>Cousin friendship hits different 😫</span>
+    </div>
+    <img src="https://drive.google.com/uc?export=view&id=1PLbSNJmi0LVolHEWW10dKjCbAfL_lErq">
+    <div class="side-text">
+      <span>A cousin is childhood that can never be lost 🥹</span>
+      <span>Cousin friendship is a big flex 🫶</span>
+    </div>
+  `);
+}
+
+/* 🔒 LOCK – MUSIC */
+function openLock(){
+  openPopup(`<h2>My heart is locked with yours ❤️</h2>`);
+  document.getElementById("music").play();
+}
+
+/* 💌 LETTER */
+function openLetter(){
+  openPopup(`
+    <p>
+    For a special cousin, sister and best friend,<br><br>
+    When we were little girls growing up, we shared pieces of our childhood. You were the cousin I longed to spend time with, the one who could always make me smile. You hold a special place in my heart, and together we created a treasure book of beautiful memories.<br><br>
+    Even now, my mind can still turn those pages. I will always be there for you through ups and downs. You have been by my side since day one. I am so thankful for you — I can share anything with you and never be judged.<br><br>
+    Even though miles may separate us, our bond will always remain strong. Thank you for being my best friend, cousin, and secret keeper.<br><br>
+    I love you and wish you the happiest birthday. You are special 💖
+    </p>
+  `);
+}
+</script>
+
+</body>
+</html>
